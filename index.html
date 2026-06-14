@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>株式会社Camy's - 会社紹介資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+/* ===== リセット・ベース ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans JP", "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #1a1a2e;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== カラー変数 ===== */
+:root {
+  --navy: #1e3a5f;
+  --cyan: #06b6d4;
+  --gold: #d4a017;
+  --gold-light: #f0c940;
+  --gradient-main: linear-gradient(135deg, #1e3a5f 0%, #06b6d4 100%);
+  --gradient-rev: linear-gradient(135deg, #06b6d4 0%, #1e3a5f 100%);
+  --bg-gray: #f4f6f9;
+  --text-dark: #1a1a2e;
+  --text-mid: #4a5568;
+  --white: #ffffff;
+  --shadow: 0 4px 20px rgba(6, 182, 212, 0.15);
+  --shadow-card: 0 2px 12px rgba(30, 58, 95, 0.10);
+}
+
+/* ===== ユーティリティ ===== */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--text-mid);
+  margin-bottom: 48px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-own {
+  background: var(--gradient-main);
+  color: var(--white);
+}
+
+.badge-contract {
+  background: #e8f0fe;
+  color: var(--navy);
+  border: 1px solid #b8ccf0;
+}
+
+/* ===== CTAボタン ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(6, 182, 212, 0.60);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  padding: 10px 28px;
+  font-size: 14px;
+}
+
+.btn-outline:hover {
+  background: var(--cyan);
+  color: var(--white);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.7);
+  padding: 10px 28px;
+  font-size: 14px;
+}
+
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===== グリッド ===== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ===== カード ===== */
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 28px 24px;
+  border: 1px solid rgba(6, 182, 212, 0.10);
+}
+
+/* ===== 数値バッジ（金色） ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.stat-item {
+  background: linear-gradient(135deg, #b8860b 0%, #f0c940 100%);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #5a3e00;
+  letter-spacing: 0.03em;
+  display: block;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 900;
+  color: #3a2600;
+  display: block;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* ===== チャンネルバナー・アイコン ===== */
+.channel-banner-wrap {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.channel-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.channel-icon-wrap {
+  position: absolute;
+  bottom: -28px;
+  left: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(30,58,95,0.25);
+  overflow: hidden;
+  background: #e8edf5;
+}
+
+.channel-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.channel-card-body {
+  padding-top: 36px;
+}
+
+/* TikTokアイコン（円形） */
+.tiktok-icon-wrap {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 16px;
+  border: 3px solid rgba(6,182,212,0.25);
+  box-shadow: 0 2px 10px rgba(30,58,95,0.15);
+  background: #e8edf5;
+}
+
+.tiktok-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== セクション1：ヒーロー ===== */
+#hero {
+  background: var(--gradient-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(6,182,212,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 40px 24px;
+}
+
+.hero-logotype {
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.hero-tagline {
+  font-size: clamp(14px, 2.5vw, 20px);
+  color: rgba(255,255,255,0.85);
+  margin: 20px 0 40px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ===== セクション2：会社概要 ===== */
+#overview {
+  background: var(--white);
+}
+
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.company-table tr {
+  border-bottom: 1px solid #e8edf5;
+}
+
+.company-table tr:last-child {
+  border-bottom: none;
+}
+
+.company-table th {
+  background: var(--gradient-main);
+  color: var(--white);
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  width: 200px;
+  white-space: nowrap;
+  vertical-align: top;
+  letter-spacing: 0.04em;
+}
+
+.company-table td {
+  background: var(--white);
+  padding: 16px 24px;
+  font-size: 15px;
+  color: var(--text-dark);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.company-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* ===== セクション3：YouTubeチャンネル ===== */
+#youtube {
+  background: var(--gradient-main);
+}
+
+#youtube .section-title {
+  color: var(--white);
+}
+
+.youtube-accent-bar {
+  background: linear-gradient(90deg, #b8860b, #f0c940, #b8860b);
+  border-radius: 8px;
+  padding: 16px 24px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.youtube-accent-text {
+  font-size: clamp(15px, 2.5vw, 19px);
+  font-weight: 900;
+  color: #3a2600;
+  letter-spacing: 0.04em;
+}
+
+.channel-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.channel-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  margin: 0 0 6px;
+}
+
+.channel-meta {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 14px;
+}
+
+.channel-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-mid);
+  margin: 14px 0 18px;
+}
+
+.channel-link-area {
+  margin-top: 16px;
+}
+
+/* ===== セクション4：TikTok ===== */
+#tiktok {
+  background: var(--bg-gray);
+}
+
+.tiktok-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  border: 1px solid rgba(6, 182, 212, 0.10);
+}
+
+.tiktok-handle {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.02em;
+  margin: 12px 0 6px;
+}
+
+.tiktok-type {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 16px;
+}
+
+.tiktok-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ===== セクション5：報酬体系 ===== */
+#salary {
+  background: var(--white);
+}
+
+.salary-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  overflow: hidden;
+}
+
+.salary-header {
+  background: var(--gradient-main);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.salary-platform-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.salary-platform-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.salary-body {
+  padding: 24px;
+}
+
+.salary-category {
+  margin-bottom: 20px;
+}
+
+.salary-category:last-child {
+  margin-bottom: 0;
+}
+
+.salary-cat-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.salary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f4f8;
+  font-size: 14px;
+}
+
+.salary-row:last-child {
+  border-bottom: none;
+}
+
+.salary-item-name {
+  color: var(--text-mid);
+}
+
+.salary-item-price {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.salary-note {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+/* ===== セクション5.5：請求・支払い条件 ===== */
+#payment {
+  background: var(--bg-gray);
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.payment-info-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 28px 24px;
+  border: 1px solid rgba(6, 182, 212, 0.10);
+}
+
+.payment-info-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.payment-info-value {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+.payment-info-sub {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-top: 6px;
+}
+
+.payment-format-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: 32px 36px;
+  border: 1px solid rgba(6, 182, 212, 0.10);
+  text-align: center;
+}
+
+.payment-format-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.payment-format-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  margin-bottom: 28px;
+  line-height: 1.75;
+}
+
+.payment-format-note {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 6px;
+  text-align: left;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== セクション6：採用メッセージ ===== */
+#recruit {
+  background: var(--gradient-rev);
+  text-align: center;
+}
+
+.recruit-quote {
+  background: rgba(255,255,255,0.12);
+  border-left: 4px solid var(--gold-light);
+  border-radius: 0 12px 12px 0;
+  padding: 32px 40px;
+  margin: 0 auto 32px;
+  max-width: 780px;
+  text-align: left;
+}
+
+.recruit-quote p {
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+
+.recruit-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 36px;
+}
+
+/* ===== セクション7：契約書締結 ===== */
+#contract {
+  background: var(--gradient-main);
+  text-align: center;
+}
+
+.contract-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(30, 58, 95, 0.25);
+  padding: 48px 40px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.contract-card-title {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 20px;
+  letter-spacing: 0.03em;
+}
+
+.contract-card-body {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.85;
+  margin-bottom: 12px;
+}
+
+.contract-card-note {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .contract-card {
+    padding: 32px 20px;
+  }
+}
+
+/* ===== セクション8：フッター ===== */
+footer {
+  background: #0d1b2e;
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.footer-company {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.footer-address {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 8px;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 24px;
+}
+
+/* ===== ナビゲーション（固定ヘッダー） ===== */
+.nav-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(15, 28, 50, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .company-table th {
+    width: 110px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .company-table td {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-logotype {
+    font-size: clamp(56px, 18vw, 80px);
+  }
+
+  .recruit-quote {
+    padding: 24px 20px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .stat-value {
+    font-size: 13px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .tiktok-links {
+    flex-direction: column;
+  }
+
+  .btn-outline,
+  .btn-outline-white {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 固定ナビゲーション ===== -->
+<nav class="nav-fixed">
+  <a href="#hero" class="nav-logo">Camy's</a>
+  <ul class="nav-links">
+    <li><a href="#overview">会社概要</a></li>
+    <li><a href="#youtube">YouTube</a></li>
+    <li><a href="#tiktok">TikTok</a></li>
+  </ul>
+</nav>
+
+<!-- ===== 1. ヒーロー ===== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-logotype">Camy's</div>
+    <p class="hero-tagline">
+      ホスト・ナイト業界に強い映像制作 / SNS運用代行 / キャスティング
+    </p>
+    <p class="hero-sub">株式会社Camy's &nbsp;|&nbsp; 東京・新宿</p>
+  </div>
+</section>
+
+<!-- ===== 2. 会社概要 ===== -->
+<section id="overview" class="section">
+  <div class="container">
+    <h2 class="section-title">会社概要</h2>
+    <p class="section-sub">株式会社Camy's の基本情報です。</p>
+    <table class="company-table">
+      <tbody>
+        <tr>
+          <th>社名</th>
+          <td>株式会社Camy's</td>
+        </tr>
+        <tr>
+          <th>代表</th>
+          <td>大沢 有志</td>
+        </tr>
+        <tr>
+          <th>創業</th>
+          <td>2020年</td>
+        </tr>
+        <tr>
+          <th>資本金</th>
+          <td>1,000,000円</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>東京都新宿区西新宿6丁目15番1-1406号</td>
+        </tr>
+        <tr>
+          <th>従業員数</th>
+          <td>
+            社員：6名 / 業務委託：60名<br>
+            <span style="font-size:13px; color:#4a5568;">（撮影ディレクター：15名 / 編集者：45名）</span>
+          </td>
+        </tr>
+        <tr>
+          <th>年間売上高</th>
+          <td>2.6億円（2025年）</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>映像制作 / SNSコンサル / キャスティング</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 3. YouTube実績 ===== -->
+<section id="youtube" class="section">
+  <div class="container">
+    <h2 class="section-title" style="color:#fff;">YouTube チャンネル実績</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7);">自社メディア2チャンネル + 受託運用チャンネルを展開しています。</p>
+
+    <div class="youtube-accent-bar">
+      <p class="youtube-accent-text">
+        全てのチャンネルを 0 からここまで伸ばしています。
+      </p>
+    </div>
+
+    <div class="grid-3">
+
+      <!-- ホスロジ -->
+      <div class="channel-card" style="padding:0; overflow:hidden;">
+        <div class="channel-banner-wrap">
+          <img src="images/hosurogi_banner.jpg" alt="ホスロジ バナー" class="channel-banner-img">
+          <div class="channel-icon-wrap">
+            <img src="images/hosurogi_icon.jpg" alt="ホスロジ アイコン" class="channel-icon-img">
+          </div>
+        </div>
+        <div class="channel-card-body" style="padding: 36px 24px 24px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 class="channel-name" style="margin:0;">ホスロジ</h3>
+            <span class="badge badge-own">自社メディア</span>
+          </div>
+          <p class="channel-meta">2020年開設 / 運営6年目</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">登録者数</span>
+              <span class="stat-value">13.3万</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総投稿数</span>
+              <span class="stat-value">2,220本</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総再生回数</span>
+              <span class="stat-value">1.48億</span>
+            </div>
+          </div>
+          <p class="channel-desc">
+            ホストクラブに出演枠を販売するホストPRチャンネル。先月（3月）の長尺投稿は30本。業界特化の圧倒的な投稿量でホスト業界内の認知を独占。契約クライアントのほぼ全員から、指名客が10〜50名増えたという報告を受けています（1年間実績）。
+          </p>
+          <div class="channel-link-area">
+            <a href="https://www.youtube.com/channel/UCAOeE0t8n5tMpqVWY1wSGuQ" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              YouTubeで見る
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ぶーちゃんねる -->
+      <div class="channel-card" style="padding:0; overflow:hidden;">
+        <div class="channel-banner-wrap">
+          <img src="images/buchannel_banner.jpg" alt="ぶーちゃんねる バナー" class="channel-banner-img">
+          <div class="channel-icon-wrap">
+            <img src="images/buchannel_icon.jpg" alt="ぶーちゃんねる アイコン" class="channel-icon-img">
+          </div>
+        </div>
+        <div class="channel-card-body" style="padding: 36px 24px 24px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 class="channel-name" style="margin:0;">ぶーちゃんねる</h3>
+            <span class="badge badge-own">自社メディア</span>
+          </div>
+          <p class="channel-meta">2020年開設 / 運営6年目</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">登録者数</span>
+              <span class="stat-value">25.2万</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総投稿数</span>
+              <span class="stat-value">1,030本</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総再生回数</span>
+              <span class="stat-value">1.99億</span>
+            </div>
+          </div>
+          <p class="channel-desc">
+            ホス狂いを題材にしたチャンネルからスタート。ホームレスを取り上げた動画がバズり、その出演者たちが主役となって成長。歌舞伎町のリアルを追うドキュメンタリー型自社チャンネル。
+          </p>
+          <div class="channel-link-area">
+            <a href="https://www.youtube.com/channel/UCoRQR1PGRZ_ugFOgkktPSXg" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              YouTubeで見る
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 歌舞伎町TV -->
+      <div class="channel-card" style="padding:0; overflow:hidden;">
+        <div class="channel-banner-wrap">
+          <img src="images/kabukicho_banner.jpg" alt="歌舞伎町TV バナー" class="channel-banner-img">
+          <div class="channel-icon-wrap">
+            <img src="images/kabukicho_icon.jpg" alt="歌舞伎町TV アイコン" class="channel-icon-img">
+          </div>
+        </div>
+        <div class="channel-card-body" style="padding: 36px 24px 24px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 class="channel-name" style="margin:0;">歌舞伎町TV</h3>
+            <span class="badge badge-contract">受託運用</span>
+          </div>
+          <p class="channel-meta">2018年開設 / 運営7年目</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">登録者数</span>
+              <span class="stat-value">4.39万</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総投稿数</span>
+              <span class="stat-value">827本</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">総再生回数</span>
+              <span class="stat-value">2,579万</span>
+            </div>
+          </div>
+          <p class="channel-desc">
+            ホストクラブから受託。台本なしのリアルドキュメンタリーを撮影し続け、月間売上1,000万円UPを達成。camysが実証した「リアル x ドキュメンタリー」の型。
+          </p>
+          <div class="channel-link-area">
+            <a href="https://www.youtube.com/channel/UCqfff3-82N8Gjm_YPBmy9NA" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              YouTubeで見る
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. TikTok実績 ===== -->
+<section id="tiktok" class="section">
+  <div class="container">
+    <h2 class="section-title">TikTok 実績</h2>
+    <p class="section-sub">自社・受託合わせて複数アカウントを運用しています。</p>
+
+    <div class="grid-3">
+
+      <!-- @everydrama0 -->
+      <div class="tiktok-card" style="text-align:center;">
+        <div class="tiktok-icon-wrap">
+          <img src="images/tiktok_everydrama0.jpg" alt="@everydrama0 アイコン" class="tiktok-icon-img">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:4px;">
+          <p class="tiktok-handle">@everydrama0</p>
+          <span class="badge badge-own">自社</span>
+        </div>
+        <p class="tiktok-type">ドラマな日常 / 自社TikTok・Instagram</p>
+        <div class="tiktok-links" style="justify-content:center;">
+          <a href="https://www.tiktok.com/@everydrama0" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            TikTokを見る
+          </a>
+          <a href="https://www.instagram.com/everydrama0/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            Instagramを見る
+          </a>
+        </div>
+      </div>
+
+      <!-- @dewl_ryoma -->
+      <div class="tiktok-card" style="text-align:center;">
+        <div class="tiktok-icon-wrap">
+          <img src="images/tiktok_dewl_ryoma.jpg" alt="@dewl_ryoma アイコン" class="tiktok-icon-img">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:4px;">
+          <p class="tiktok-handle">@dewl_ryoma</p>
+          <span class="badge badge-contract">受託</span>
+        </div>
+        <p class="tiktok-type">受託運用 TikTokアカウント</p>
+        <div class="tiktok-links" style="justify-content:center;">
+          <a href="https://www.tiktok.com/@dewl_ryoma" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            TikTokを見る
+          </a>
+        </div>
+      </div>
+
+      <!-- @neoplus.kurosaki.ren -->
+      <div class="tiktok-card" style="text-align:center;">
+        <div class="tiktok-icon-wrap">
+          <img src="images/tiktok_neoplus_kurosaki_ren.jpg" alt="@neoplus.kurosaki.ren アイコン" class="tiktok-icon-img">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:4px;">
+          <p class="tiktok-handle" style="font-size:16px;">@neoplus.kurosaki.ren</p>
+          <span class="badge badge-contract">受託</span>
+        </div>
+        <p class="tiktok-type">受託運用 TikTokアカウント</p>
+        <div class="tiktok-links" style="justify-content:center;">
+          <a href="https://www.tiktok.com/@neoplus.kurosaki.ren" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            TikTokを見る
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. フッター ===== -->
+<footer>
+  <div class="container">
+    <p class="footer-company">株式会社Camy's</p>
+    <p class="footer-address">東京都新宿区西新宿6丁目15番1-1406号</p>
+    <p class="footer-copyright">© 2026 Camy's Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
